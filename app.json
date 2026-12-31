@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Satchel",
+    "slug": "satchel",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": false, "bundleIdentifier": "com.example.satchel" },
+    "android": {
+      "package": "com.example.satchel",
+      "adaptiveIcon": { "backgroundColor": "#1F4BD8", "foregroundImage": "./assets/android-icon-foreground.png" }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "Satchel listens for a few seconds to name the song that is playing.", "recordAudioAndroid": true, "enableBackgroundPlayback": true }],
+      "expo-font",
+      "expo-asset"
+    ]
+  }
+}

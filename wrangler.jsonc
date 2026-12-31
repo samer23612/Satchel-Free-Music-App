@@ -1,0 +1,10 @@
+{
+  // Your address will be https://<name>.<your account>.workers.dev
+  "name": "satchel",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./website", "binding": "ASSETS" },
+  // The accounts database. Cloudflare creates it on the first deploy and keeps it on later ones.
+  "durable_objects": { "bindings": [{ "name": "ACCOUNTS", "class_name": "Accounts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Accounts"] }]
+}

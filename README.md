@@ -1,23 +1,12 @@
 # Satchel
 
-A free music app for iPhone, Android and the web, all from the same code.
-
-<img src="docs/welcome.png" alt="Satchel's welcome screen" width="260"> <img src="docs/search.png" alt="Satchel's search screen, with Arabic and Chinese singers" width="260">
-
-- Search in any language across independent albums, live concerts and single songs
-- Download free music and play it with no signal
-- Find famous singers and play their videos through YouTube
-- Name a song by listening to it
-- Playlists, likes, history, and alerts for new music
-- Accounts, with a private page that shows the owner how many people use the app
-
-Built with Expo (React Native). The server part runs on Cloudflare Workers.
+A free music app for iPhone and Android, and a website, from the same code. Search, stream, download and play offline.
 
 ## Try it on your phone
 
 1. Install **Node.js** (LTS) on your computer from nodejs.org.
 2. Install the free **Expo Go** app on your phone from the App Store or Google Play.
-3. Download this project, open a terminal in its folder, and run:
+3. Unzip this folder, open a terminal in it, and run:
 
        npm install
        npx expo start
@@ -42,14 +31,12 @@ To put it online for free with Cloudflare, run this in the project folder:
 
     npm run deploy:web
 
-Before you do, change `SITE` in `src/config.js` to your own address: `https://satchel.<your account>.workers.dev`.
-
 The first time, a browser page opens to sign in to Cloudflare. The command ends by showing your web address. Run it again after any change to update the site. The site's name is in `wrangler.jsonc`.
 
-You can also build with `npm run build:web` and put the `website` folder on any static host, but then the website only streams free music. Saving songs, accounts, YouTube and song naming need `worker.js`, which only the command above sets up. All saved Archive songs pass through it, so keep an eye on your plan's limits.
+You can also upload `satchel-website.zip` by hand to Cloudflare or another static host, but then the website only streams. Saving songs in the browser and accounts need `worker.js`, which only the command above sets up. All saved Archive songs pass through it, so keep an eye on your plan's limits.
 
 - See it on your computer first: `npx expo start --web`
-- Likes, playlists and saved songs stay in each browser or phone. They don't sync yet, even with an account.
+- Likes, playlists and saved songs stay in each browser or phone. They don't sync, because there are no accounts.
 
 ## Switching on YouTube and song naming
 
@@ -118,15 +105,11 @@ Filters can be combined: `genre:jazz year:2010-2014 night`.
 
 | File | What it does |
 | --- | --- |
-| `App.js` | Tabs, mini player, computer layout |
-| `src/screens/` | One file per screen |
-| `src/store.js` | Playback, downloads, history, following, saved data |
-| `src/archive.js`, `src/audius.js` | The two free music sources |
+| `App.js` | Tabs, mini player, Android back button |
+| `src/store.js` | Playback, downloads, offline mode, saved data |
+| `src/archive.js`, `src/audius.js` | The two music sources |
 | `src/query.js`, `src/languages.js` | Reading searches, any-script matching |
-| `src/VideoPlayer.js`, `public/watch.html` | YouTube player |
-| `src/hear.js`, `src/ListenSheet.js` | Naming a song |
-| `src/account.js`, `src/config.js` | Accounts in the app, and the server's address |
-| `worker.js`, `accounts.js`, `relay.js` | The server: accounts, counts, YouTube search, saving songs |
-| `public/` | Website files, privacy page, offline support |
-
-Files ending in `.web.js` are used on the website in place of the one with the same name.
+| `src/lyrics.js` | Lyrics search |
+| `public/` | Website files, offline support, relay |
+| `src/files.js` | Songs stored on the phone |
+| `src/screens/` | One file per screen |
