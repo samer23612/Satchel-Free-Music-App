@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
+<title>Satchel video</title>
+<style>html,body,#p{margin:0;width:100%;height:100%;background:#000}</style>
+</head>
+<body><div id="p"></div>
+<script>
+var id = new URLSearchParams(location.search).get('v') || '';
+function tell(what) {
+  if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(what);
+  else if (parent !== window) parent.postMessage({ from: 'satchel-watch', what: what }, location.origin);
+}
+function onYouTubeIframeAPIReady() {
+  if (!/^[\w-]{11}$/.test(id)) return tell('failed');
+  new YT.Player('p', { width: '100%', height: '100%', videoId: id, playerVars: { autoplay: 1, playsinline: 1, rel: 0, origin: location.origin },
+    events: { onStateChange: function (e) { if (e.data === 0) tell('ended'); }, onError: function () { tell('failed'); } } });
+}
+var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = function () { tell('failed'); }; document.head.appendChild(s);
+</script></body></html>
