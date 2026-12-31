@@ -130,7 +130,3 @@ Filters can be combined: `genre:jazz year:2010-2014 night`.
 | `public/` | Website files, privacy page, offline support |
 
 Files ending in `.web.js` are used on the website in place of the one with the same name.
-
-## Rights
-
-The music belongs to its artists and is not part of this project. No license is given for the code, so others may look at it but not reuse it. To let people reuse it, add a LICENSE file.
